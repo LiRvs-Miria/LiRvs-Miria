@@ -1,6 +1,6 @@
 # Public community activity record
 
-Running log of upstream and community activity (as of 2026-12-03). The
+Running log of upstream and community activity (as of 2026-12-04). The
 profile keeps only the summary; details live here.
 
 ## LLVM upstream
@@ -38,6 +38,18 @@ profile keeps only the summary; details live here.
 
 ### Open
 
+- [PR #248800](https://github.com/llvm/llvm-project/pull/248800) —
+  `[mlir][shard]` keep the verifier verdict consistent when
+  `NormalizeSharding` folds constant offsets: check the folded
+  `sharded_dims_offsets` with the verifier's helper and skip the fold
+  when it would not verify; lit coverage for both the skipped and the
+  applied fold; under review, fixes
+  [issue #248386](https://github.com/llvm/llvm-project/issues/248386).
+- [Issue #248386](https://github.com/llvm/llvm-project/issues/248386) —
+  fuzzer-found `shard.sharding` canonicalization: folding a constant
+  offset can violate the non-decreasing invariant and leave the op
+  failing verification; root cause and minimal repro documented, fix in
+  [PR #248800](https://github.com/llvm/llvm-project/pull/248800).
 - [PR #239171](https://github.com/llvm/llvm-project/pull/239171) —
   `[mlir]` add an mlir-opt-fuzzer fuzz target; in-tree target under
   review.
